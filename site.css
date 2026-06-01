@@ -1,196 +1,499 @@
-* {
-		font-family: verdana,sans-serif;
-		margin: 0;
-		padding: 0;
-	}
-
-.userimage {
-		width: 200px;
-		height: auto;
-		margin-right: 1em;
-		margin-bottom: 1em;
-		float: left;
-	}
-
-html {
-		background-color: white;
-		height: 100%;
-	}
-
-body {
-		background-color: #e0e0e0;
-		height: 100%;
-	}
-
-#content {
-		background-color: #f0f0f0;
-		max-width: 960px;
-		margin: 0 auto;
-		height: 100%;
-		overflow: auto;
-	}
-
-#header {
-		background-color: #e8e8e8;
-		overflow: auto;
-	}
-
-#main {
-		padding: 0 0.3em;
-	}
-
-nav {
-		float: left;
-		margin-right: 1em;
-		background-color: #ccc;
-		width: 12em;
-		margin-top: 0.1em;
-	}
-
-aside {
-		float: right;
-		width: 13em;
-		margin-left: 1em;
-		padding-left: 1em;
-		padding-right: 1em;
-		font-size: 80%;
-		background-color: #ccc;
-	}
-
-nav a {
-		text-decoration: none;
-		color: black;
-		display: block;
-		padding-left: 0.2em;
-	}
-
-nav li {
-		list-style: none;
-		position: relative;
-		background-color: white;
-		border: 1px solid black;
-		border-bottom: none;
-		margin-left: -1px;
-		margin-top: -1px;
-	}
-
-nav ul {
-		width: 12em;
-	}
-
-nav ul ul {
-		position: absolute;
-		top: 0;
-		left: 12em;
-		display: none;
-	}
-
-nav ul li:last-of-type {
-		border-bottom: 1px solid black;
-	}
-
-nav ul li:hover {
-		background-color: #bbb;
-	}
-
-nav ul li:hover > ul {
-		  display: block;
-	}
-
-nav ul li a:hover {
-		color: white;
-	}
-
-nav li.submenu {
-		background-image: url('triangle.png');
-		background-position: right;
-		background-repeat: no-repeat;
-	}
+/*
+    site.css
+    Stylesheet fuer glenn-kessler.de
+    Light/Dark via data-theme am <html>, gesetzt durch inline-JS im <head>.
+    Keine externen Ressourcen, keine Webfonts, keine Frameworks.
+*/
 
 
-body > #main {
-		height: 100%;
-		overflow: auto;
-	}
+/*  Reset  */
 
-#board {
-		height: 600px;
-		width: 700px;
-		margin-bottom: 1em;
-	}
+*,
+*::before,
+*::after
+{
+    box-sizing : border-box ;
+}
 
-#main > h1, #main > h2 {
-		padding-left: 30px;
-	}
+html,
+body
+{
+    margin  : 0 ;
+    padding : 0 ;
+}
 
-#main > h2 {
-		margin-top: 1em;
-		margin-bottom: 1em;
-	}
+button
+{
+    font            : inherit ;
+    color           : inherit ;
+    background      : transparent ;
+    border          : 0 ;
+    cursor          : pointer ;
+}
 
-#main > h2 > a {
-		text-decoration: none;
-		color: black;
-	}
 
-#main > h2 > a {
-		text-decoration: none;
-		color: black;
-	}
+/*  Theme-Variablen  */
 
-#main > h2 > a:hover {
-		color: blue;
-	}
+:root[data-theme="light"]
+{
+    --bg        : #ffffff ;
+    --fg        : #1f2328 ;
+    --fg-muted  : #656d76 ;
+    --accent    : #2557d6 ;
+    --glow      : rgba(37, 87, 214, 0.40) ;
+    --rule      : #e5e7eb ;
+    --code-bg   : #f3f4f6 ;
+}
 
-@media all and (min-width: 1100px) {
-		  #board {
-		    float: right;
-		    margin-top: -110px;
-		    margin-right: 100px;
-		  }
+:root[data-theme="dark"]
+{
+    --bg        : #0d1117 ;
+    --fg        : #e6edf3 ;
+    --fg-muted  : #9099a7 ;
+    --accent    : #8ab4f8 ;
+    --glow      : rgba(138, 180, 248, 0.45) ;
+    --rule      : #21262d ;
+    --code-bg   : #161b22 ;
+}
 
-	}
 
-div.column {
-		width: 100px;
-		float: left;
-	}
+/*  Basis  */
 
-div.cell {
-		height: 99px;
-		width: 99px;
-		border-top: 1px solid black;
-		border-left: 1px solid black;
-	}
+html
+{
+    background-color    : var(--bg) ;
+    color               : var(--fg) ;
+    font-family         : -apple-system, BlinkMacSystemFont, "Segoe UI",
+                          Roboto, "Helvetica Neue", Arial, sans-serif ;
+    font-size           : 16px ;
+    line-height         : 1.55 ;
+    -webkit-text-size-adjust : 100% ;
+}
 
-div.column div.cell:last-of-type {
-		height: 98px;
-		border-bottom: 1px solid black;
-	}
+body
+{
+    background-color    : var(--bg) ;
+    color               : var(--fg) ;
+    min-height          : 100vh ;
+    transition          : background-color 300ms ease, color 300ms ease ;
+}
 
-div.column:last-of-type > div.cell {
-		width: 98px;
-		border-right: 1px solid black;
-	}
 
-div.spieler {
-		background-color: blue;
-	}
+/*  Layout  */
 
-div.server {
-		background-color: red;
-	}
+main
+{
+    max-width   : 44rem ;
+    margin      : 0 auto ;
+    padding     : 4.5rem 1.5rem 6rem ;
+}
 
-div.none {
-		background-color: #e0e0e0;
-	}
+article
+{
+    display     : block ;
+}
 
-#footer	{
-		
-		background-color: #e8e8e8;
-		width:960px;
-		color:black;
-		font-size:smaller;
-		bottom:0;
-		position:fixed;
-	}
+
+/*  Ueberschriften  */
+
+h1
+{
+    font-size       : 2.25rem ;
+    font-weight     : 600 ;
+    line-height     : 1.15 ;
+    letter-spacing  : -0.02em ;
+    margin          : 0 0 0.75rem ;
+}
+
+h2
+{
+    font-size       : 1.35rem ;
+    font-weight     : 600 ;
+    margin          : 2.5rem 0 0.75rem ;
+    color           : var(--fg) ;
+}
+
+h3
+{
+    font-size       : 1.1rem ;
+    font-weight     : 600 ;
+    margin          : 1.75rem 0 0.5rem ;
+}
+
+h4
+{
+    font-size       : 1rem ;
+    font-weight     : 600 ;
+    margin          : 1.5rem 0 0.4rem ;
+}
+
+
+/*  Absatz, Listen, Regel  */
+
+p
+{
+    margin          : 0 0 1rem ;
+}
+
+ul,
+ol
+{
+    margin          : 0 0 1rem ;
+    padding-left    : 1.4rem ;
+}
+
+li
+{
+    margin          : 0.2rem 0 ;
+}
+
+hr
+{
+    border          : 0 ;
+    border-top      : 1px solid var(--rule) ;
+    margin          : 2.5rem 0 ;
+}
+
+
+/*  Links mit Afterglow  */
+
+a
+{
+    color           : var(--accent) ;
+    text-decoration : underline ;
+    text-decoration-thickness : 1px ;
+    text-underline-offset     : 3px ;
+    transition      : color 200ms ease, text-shadow 600ms ease ;
+}
+
+a:hover,
+a:focus
+{
+    text-shadow     : 0 0 10px var(--glow) ;
+    outline         : none ;
+}
+
+
+/*  Collapsibles (Index-Sektionen)  */
+
+details
+{
+    margin          : 1.5rem 0 ;
+}
+
+details > summary
+{
+    cursor          : pointer ;
+    list-style      : none ;
+    font-weight     : 600 ;
+    font-size       : 1.1rem ;
+    color           : var(--fg) ;
+    padding         : 0.25rem 0 ;
+    transition      : text-shadow 600ms ease ;
+}
+
+details > summary::-webkit-details-marker
+{
+    display         : none ;
+}
+
+details > summary::before
+{
+    content         : "\25B6" ;
+    display         : inline-block ;
+    width           : 1.2em ;
+    color           : var(--fg-muted) ;
+    transition      : transform 200ms ease ;
+}
+
+details[open] > summary::before
+{
+    content         : "\25BC" ;
+}
+
+details > summary:hover
+{
+    text-shadow     : 0 0 8px var(--glow) ;
+}
+
+details .items
+{
+    margin          : 0.5rem 0 0 1.2rem ;
+    display         : grid ;
+    gap             : 0.35rem ;
+}
+
+
+/*  Code  */
+
+code,
+pre
+{
+    font-family     : "SF Mono", "Cascadia Code", Menlo, Consolas, monospace ;
+    font-size       : 0.92em ;
+}
+
+code
+{
+    background-color: var(--code-bg) ;
+    padding         : 0.1em 0.35em ;
+    border-radius   : 3px ;
+}
+
+pre
+{
+    background-color: var(--code-bg) ;
+    padding         : 1rem ;
+    border-radius   : 4px ;
+    overflow-x      : auto ;
+    margin          : 0 0 1rem ;
+}
+
+pre > code
+{
+    background      : transparent ;
+    padding         : 0 ;
+}
+
+
+/*  Theme-Toggle, Edge-Back (dezent in den Ecken)  */
+
+.theme-toggle
+{
+    position        : fixed ;
+    top             : 1rem ;
+    right           : 1rem ;
+    color           : var(--fg-muted) ;
+    font-size       : 1.4rem ;
+    line-height     : 1 ;
+    padding         : 0.3rem 0.5rem ;
+    opacity         : 0.35 ;
+    transition      : opacity 300ms ease, text-shadow 600ms ease ;
+    z-index         : 100 ;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus
+{
+    opacity         : 1 ;
+    text-shadow     : 0 0 12px var(--glow) ;
+    outline         : none ;
+}
+
+.edge-back
+{
+    position        : fixed ;
+    top             : 1rem ;
+    left            : 1rem ;
+    color           : var(--fg-muted) ;
+    text-decoration : none ;
+    font-size       : 1.4rem ;
+    line-height     : 1 ;
+    padding         : 0.3rem 0.5rem ;
+    opacity         : 0.35 ;
+    transition      : opacity 300ms ease, text-shadow 600ms ease ;
+    z-index         : 100 ;
+}
+
+.edge-back:hover,
+.edge-back:focus
+{
+    opacity         : 1 ;
+    text-shadow     : 0 0 12px var(--glow) ;
+    outline         : none ;
+}
+
+
+/*  Impressum-Anker (unten rechts, dezent)  */
+
+.edge-impressum
+{
+    position        : fixed ;
+    bottom          : 1rem ;
+    right           : 1rem ;
+    color           : var(--fg-muted) ;
+    text-decoration : none ;
+    font-size       : 1.3rem ;
+    line-height     : 1 ;
+    padding         : 0.3rem 0.5rem ;
+    opacity         : 0.35 ;
+    transition      : opacity 300ms ease, text-shadow 600ms ease ;
+    z-index         : 100 ;
+}
+
+.edge-impressum::after
+{
+    content         : " Impressum" ;
+    font-size       : 0.85rem ;
+    opacity         : 0 ;
+    margin-left     : 0.25rem ;
+    transition      : opacity 300ms ease ;
+}
+
+.edge-impressum:hover,
+.edge-impressum:focus
+{
+    opacity         : 1 ;
+    text-shadow     : 0 0 12px var(--glow) ;
+    outline         : none ;
+}
+
+.edge-impressum:hover::after,
+.edge-impressum:focus::after
+{
+    opacity         : 1 ;
+}
+
+
+/*  Mail-SVG  */
+
+.mail
+{
+    display         : inline-block ;
+    cursor          : pointer ;
+    transition      : filter 600ms ease ;
+    color           : var(--accent) ;
+}
+
+.mail:hover,
+.mail:focus
+{
+    filter          : drop-shadow(0 0 8px var(--glow)) ;
+    outline         : none ;
+}
+
+
+/*  Sprach-Toggle (prinzipien.html <-> prinzipien-cn.html)  */
+
+.lang-toggle
+{
+    display         : inline-block ;
+    margin-bottom   : 1rem ;
+    font-size       : 0.95rem ;
+    color           : var(--fg-muted) ;
+    text-decoration : none ;
+    transition      : color 200ms ease, text-shadow 600ms ease ;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus
+{
+    color           : var(--accent) ;
+    text-shadow     : 0 0 8px var(--glow) ;
+}
+
+
+/*  Bilder (preserved)  */
+
+.userimage
+{
+    width           : 200px ;
+    height          : auto ;
+    margin-right    : 1em ;
+    margin-bottom   : 1em ;
+    float           : left ;
+    border-radius   : 4px ;
+}
+
+
+/*  tticker (preserved, theme-aware)  */
+
+#board
+{
+    height          : 600px ;
+    width           : 700px ;
+    margin-bottom   : 1em ;
+}
+
+div.column
+{
+    width           : 100px ;
+    float           : left ;
+}
+
+div.cell
+{
+    height          : 99px ;
+    width           : 99px ;
+    border-top      : 1px solid var(--fg) ;
+    border-left     : 1px solid var(--fg) ;
+}
+
+div.column div.cell:last-of-type
+{
+    height          : 98px ;
+    border-bottom   : 1px solid var(--fg) ;
+}
+
+div.column:last-of-type > div.cell
+{
+    width           : 98px ;
+    border-right    : 1px solid var(--fg) ;
+}
+
+div.spieler
+{
+    background-color: var(--accent) ;
+}
+
+div.server
+{
+    background-color: #c0392b ;
+}
+
+div.none
+{
+    background-color: var(--code-bg) ;
+}
+
+@media all and (min-width: 1100px)
+{
+    #board
+    {
+        float       : right ;
+        margin-top  : -110px ;
+        margin-right: 100px ;
+    }
+}
+
+
+/*  Accessibility  */
+
+:focus-visible
+{
+    outline         : 2px solid var(--accent) ;
+    outline-offset  : 2px ;
+    border-radius   : 2px ;
+}
+
+::selection
+{
+    background-color: var(--accent) ;
+    color           : var(--bg) ;
+}
+
+
+/*  Print + Reader-Mode  */
+
+@media print
+{
+    .theme-toggle,
+    .edge-back,
+    .lang-toggle
+    {
+        display : none ;
+    }
+
+    body,
+    html
+    {
+        background  : #ffffff ;
+        color       : #000000 ;
+    }
+
+    main
+    {
+        max-width   : none ;
+        padding     : 1rem ;
+    }
+}
