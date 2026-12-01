@@ -399,6 +399,47 @@ p.zh
 }
 
 
+/*  Tabellen — schlicht, ohne Hervorhebung; breite Tabellen scrollen seitlich  */
+
+.table-scroll
+{
+    overflow-x      : auto ;
+    margin          : 0 0 1rem ;
+}
+
+table
+{
+    border-collapse : collapse ;
+    font-size       : 0.95rem ;
+}
+
+th,
+td
+{
+    padding         : 0.45rem 0.75rem 0.45rem 0 ;
+    border-bottom   : 1px solid var(--rule) ;
+    text-align      : left ;
+    vertical-align  : top ;
+}
+
+th
+{
+    font-weight     : normal ;
+    color           : var(--fg-muted) ;
+    white-space     : nowrap ;
+}
+
+table.glossary td:nth-child(2)
+{
+    white-space     : nowrap ;
+}
+
+table.glossary td:last-child
+{
+    min-width       : 12rem ;
+}
+
+
 /*  Bilder (preserved)  */
 
 .userimage
@@ -511,5 +552,10 @@ div.none
     {
         max-width   : none ;
         padding     : 1rem ;
+    }
+
+    .table-scroll
+    {
+        overflow    : visible ;
     }
 }
