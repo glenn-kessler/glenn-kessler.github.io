@@ -363,23 +363,39 @@ pre > code
 }
 
 
-/*  Sprach-Toggle (prinzipien.html <-> prinzipien-cn.html)  */
+/*  Chinesische Typografie (direkte Elementklasse)  */
 
-.lang-toggle
+.zh
 {
-    display         : inline-block ;
-    margin-bottom   : 1rem ;
-    font-size       : 0.95rem ;
-    color           : var(--fg-muted) ;
-    text-decoration : none ;
-    transition      : color 200ms ease, text-shadow 600ms ease ;
+    font-family : -apple-system, BlinkMacSystemFont, "PingFang TC",
+                  "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", sans-serif ;
+    line-height : 1.85 ;
 }
 
-.lang-toggle:hover,
-.lang-toggle:focus
+h2.zh
+{
+    font-size       : 1.5rem ;
+    letter-spacing  : 0.08em ;
+}
+
+p.zh
+{
+    font-size       : 1.15rem ;
+    letter-spacing  : 0.05em ;
+}
+
+
+/*  Maxime — Akzentfarbe, je nach Sprache leicht hervorgehoben  */
+
+.maxim
 {
     color           : var(--accent) ;
-    text-shadow     : 0 0 8px var(--glow) ;
+}
+
+.maxim.zh
+{
+    font-size       : 1.5rem ;
+    letter-spacing  : 0.2em ;
 }
 
 
@@ -479,7 +495,7 @@ div.none
 {
     .theme-toggle,
     .edge-back,
-    .lang-toggle
+    .edge-impressum
     {
         display : none ;
     }

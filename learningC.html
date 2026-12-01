@@ -1,50 +1,81 @@
 <!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learning C — Notizen aus dem Programmieralltag.">
 
-<html lang=de>
-	<head>
-		<meta charset=utf-8>
+    <!--
+        TDM-Vorbehalt nach § 44b Abs. 3 UrhG.
+        Reservation against text and data mining under
+        Art. 4(3) Directive (EU) 2019/790. All rights reserved.
+    -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="/tdm-policy.json">
 
-		<title>Glenn Keßler</title>
-		<link
-		rel="stylesheet"
-		type="text/css"
-		href="site.css">
-	</head>
+    <title>Learning C</title>
+    <link rel="stylesheet" href="site.css">
 
-	<body>
-	<div id=content>
-		<div id=main>
-			<article>
-				<H1>Learning C</H1>
-				<p>
-            As a junior programmer, co-workers are one very valuable source of insight.
-            I might stumble upon those bits of iformation elsewhere,
-            but that's not what this is about.
-				</p>
-				<p>
-					2018-11-22 Malloc will reserve a piece of memory in heap are.
-          Depending on your system this usually means 1 to 4 KByte, no matter how tiny your variable.
-          If, for example, you're using malloc to reserve memory for a 2 Byte variable,
-          it gets a whole kilo byte at the least to reside in.
-          So, malloc is something you'd use for bigger data structures.
-				</p>
-				<p>
-					
-				</p>
-				<p>
-					
-				</p>
-				<p>
-					
-				</p>
+    <script>
+        (function()
+        {
+            var t = localStorage.getItem('theme');
+            if (!t)
+            {
+                t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
 
-			</article>
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Farbschema umschalten">☀</button>
 
-			</div>
-		
-			<div id=footer>
-				<p><a href=impressum.html>Impressum</a></p>
-			</div>
-		</div>
-	</body>
+    <main>
+        <article>
+            <h1>Learning C</h1>
+
+            <p>
+                As a junior programmer, co-workers are one very valuable source of insight.
+                I might stumble upon those bits of information elsewhere,
+                but that's not what this is about.
+            </p>
+
+            <p>
+                2018-11-22 Malloc will reserve a piece of memory in the heap area.
+                Depending on your system this usually means 1 to 4 KByte, no matter how tiny your variable.
+                If, for example, you're using malloc to reserve memory for a 2 Byte variable,
+                it gets a whole kilo byte at the least to reside in.
+                So, malloc is something you'd use for bigger data structures.
+            </p>
+        </article>
+    </main>
+
+    <a class="edge-back" href="index.html" aria-label="Zur Startseite">◀</a>
+    <a class="edge-impressum" href="impressum.html"
+            title="Impressum" aria-label="Impressum">§</a>
+
+    <script>
+        (function()
+        {
+            var tt = document.getElementById('theme-toggle');
+            function sync()
+            {
+                var t = document.documentElement.dataset.theme;
+                tt.textContent = (t === 'dark') ? '☾' : '☀';
+            }
+            sync();
+            tt.addEventListener('click', function()
+            {
+                var cur = document.documentElement.dataset.theme;
+                var nxt = (cur === 'dark') ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nxt;
+                localStorage.setItem('theme', nxt);
+                sync();
+            });
+        })();
+    </script>
+</body>
 </html>

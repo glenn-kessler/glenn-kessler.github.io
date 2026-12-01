@@ -1,49 +1,106 @@
 <!doctype html>
-<html lang=de>
-	<head>
-		<meta
-			charset=utf-8
-			http-equiv="content-type"
-			content="text/html; charset=utf-8">
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wing Chun — Videos und Texte. Wong Shun Leung, Chu Shong Tin, Begriffe und Prinzipien.">
 
-		<title>Wing Chun - Videos</title>
-		<link
-			rel="stylesheet"
-			type="text/css"
-			href="site.css">
-	</head>
-	<body>
-                <div id=content>
-                        <div id=header>
-                                <article>
-					<h1>Videos</h1>
-                                </article>
-                        </div>
-			<div id=main>
-				(Derzweite Teil des Videos wurde angeblich nicht veröffentlicht, falls jemand einen Link hat, schickt ihn mir bitte.)
-				<br>
-				<a href="https://www.youtube.com/results?search_query=wong+shun+leung+wooden+dummy">[YUE] Video von Wong Shun Leung diesmal die Holzpuppenform</a> 
-				Die Sprache versteh ich zwar nicht, aber Wong zeigt zwischendurch mit einem
-				Schüler immer wieder wozu die einzelnen Teile der Holzpuppenform gut sind. 
-				Hier kann man sehr gut vom zusehen lernen.
-				<br>
-				<a href="https://www.youtube.com/results?search_query=chu+shong+tin+wooden+dummy">[YUE] Chu Shong Tin zeigt die Holzpuppen-, Doppelmesser und LangstockForm</a> 
-				Auch hier wieder, learning by zuschauen ;-)
-				<br>
-				<a href="https://www.youtube.com/results?search_query=chu+shong+tin+butterfly+knifes">[YUE] Chu Shong Tin zeigt die DoppelmesserForm</a> 
-				<br>
-				<br>
-				<b>Links zu Texten</b>
-				<br>
-				<a href="http://en.wikipedia.org/wiki/Wing_Chun_terms">[EN] Begriffe des Ving Tsun und deren kantonesische als auch chinesische Schreibweise.</a>
-				<br>
-				<a href="http://en.wikipedia.org/wiki/Wing_Chun#Chi_gerk">[EN] eine ausführliche Erklärung der Charakteristiken und Prinzipien</a>
-				<br>
-				<a href="./principles.html">[CN] die Prinzipien des Ving Tsun (chinesisch)</a>
-			</div>
-			<div id=footer>
-				<p><a href=impressum.html>Impressum</a> <a href="./links.html">Linkliste</a> </p> 
-			</div>
-		</div>
-	</body>
+    <!--
+        TDM-Vorbehalt nach § 44b Abs. 3 UrhG.
+        Reservation against text and data mining under
+        Art. 4(3) Directive (EU) 2019/790. All rights reserved.
+    -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="/tdm-policy.json">
+
+    <title>Wing Chun — Videos</title>
+    <link rel="stylesheet" href="site.css">
+
+    <script>
+        (function()
+        {
+            var t = localStorage.getItem('theme');
+            if (!t)
+            {
+                t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Farbschema umschalten">☀</button>
+
+    <main>
+        <article>
+            <h1>Videos</h1>
+
+            <p>
+                (Der zweite Teil des Videos wurde angeblich nicht veröffentlicht,
+                falls jemand einen Link hat, schickt ihn mir bitte.)
+            </p>
+
+            <p>
+                <a href="https://www.youtube.com/@SifuGoekselErdogan">Kanal von Sifu Göksel Erdoğan, dem Sifu meines Sifu.</a>
+            </p>
+
+            <p>
+                <a href="https://www.youtube.com/results?search_query=wong+shun+leung+wooden+dummy">[YUE] Video von Wong Shun Leung, diesmal die Holzpuppenform</a>
+                Die Sprache versteh ich zwar nicht, aber Wong zeigt zwischendurch mit einem
+                Schüler immer wieder wozu die einzelnen Teile der Holzpuppenform gut sind.
+                Hier kann man sehr gut vom Zusehen lernen.
+            </p>
+
+            <p>
+                <a href="https://www.youtube.com/results?search_query=chu+shong+tin+wooden+dummy">[YUE] Chu Shong Tin zeigt die Holzpuppen-, Doppelmesser- und Langstockform</a>
+                Auch hier wieder, learning by Zuschauen ;-)
+            </p>
+
+            <p>
+                <a href="https://www.youtube.com/results?search_query=chu+shong+tin+butterfly+knifes">[YUE] Chu Shong Tin zeigt die Doppelmesserform</a>
+            </p>
+
+            <h2>Links zu Texten</h2>
+
+            <p>
+                <a href="https://en.wikipedia.org/wiki/Wing_Chun_terms">[EN] Begriffe des Ving Tsun und deren kantonesische als auch chinesische Schreibweise.</a>
+            </p>
+
+            <p>
+                <a href="https://en.wikipedia.org/wiki/Wing_Chun">[EN] eine ausführliche Erklärung der Charakteristiken und Prinzipien</a>
+            </p>
+
+            <p>
+                <a href="prinzipien.html">[CN] die Prinzipien des Ving Tsun (chinesisch)</a>
+            </p>
+        </article>
+    </main>
+
+    <a class="edge-back" href="index.html" aria-label="Zur Startseite">◀</a>
+    <a class="edge-impressum" href="impressum.html"
+            title="Impressum" aria-label="Impressum">§</a>
+
+    <script>
+        (function()
+        {
+            var tt = document.getElementById('theme-toggle');
+            function sync()
+            {
+                var t = document.documentElement.dataset.theme;
+                tt.textContent = (t === 'dark') ? '☾' : '☀';
+            }
+            sync();
+            tt.addEventListener('click', function()
+            {
+                var cur = document.documentElement.dataset.theme;
+                var nxt = (cur === 'dark') ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nxt;
+                localStorage.setItem('theme', nxt);
+                sync();
+            });
+        })();
+    </script>
+</body>
 </html>

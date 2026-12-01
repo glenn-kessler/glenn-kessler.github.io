@@ -1,72 +1,111 @@
-<html lang=de>
-	<head>
-		<meta
-			charset=utf-8
-			http-equiv="content-type"
-			content="text/html; charset=utf-8">
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wing Chun — Einsteigerfragen. Was ist Ving Tsun, wie lernt man es, was wird trainiert.">
 
-		<title>Wing Chun - Fragen</title>
-		<link
-			rel="stylesheet"
-			type="text/css"
-			href="site.css">
-	</head>
+    <!--
+        TDM-Vorbehalt nach § 44b Abs. 3 UrhG.
+        Reservation against text and data mining under
+        Art. 4(3) Directive (EU) 2019/790. All rights reserved.
+    -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="/tdm-policy.json">
+
+    <title>Wing Chun — Fragen</title>
+    <link rel="stylesheet" href="site.css">
+
+    <script>
+        (function()
+        {
+            var t = localStorage.getItem('theme');
+            if (!t)
+            {
+                t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
+
 <body>
-                <div id=content>
-                        <div id=header>
-                                <article>
-					<h1>Fragen</h1>
-                                </article>
-                        </div>
-                        <div id=main>
-				<p>
-					<h4>Ving Tsun, was ist das?</h4>
-					Ving Tsun ist ein KungFu-Stil der auf einen Schüler Ip Man's, Wong Shun Leung zurück geht.
-					Die Idee von Ving Tsun, Wing Chun, und verwandten Stilen, ist es sich zu schützen und gleichzeitig anzugreifen.
-					Es ist eine kompakte und effiziente Technik die Geist und Körper gleichermaßen fordert.
-				</p>
-				
-				</p>
-					<h4>Muss ich dafür besonders sportlich, gelenkig, kräftig usw. sein?</h4>
-					Allgemein sportlich zu sein hilft natürlich.
-					Trotzdem spielen Körperkraft und Gelenkigkeit eine nachrangige Rolle.
-					Es kommt darauf an die eigene Kraft so einzusetzen dass ein stärkerer und oder größerer Gegner dennoch keinen Vorteil hat.
-					Dafür werden bestimmte Bewegungen und vor allem deren Koordination geübt.
-				</p>
-				
-				<p>
-					<h4>Ist Ving Tsun schwer zu lernen?</h4>
-					Nein. Die Prinzipien sind logisch nachvollziehbar und die Bewegungen sind einfach.
-					Schwierig ist gewöhnlich das theoretische Wissen umzusetzen.
-					Ich weiß zwar wie Fahrrad fahren funktioniert, aber üben muss ich es trotzdem.
-					Wer bereits eine Sportart betreibt hat es leichter bei der motorischen
-					Umsetzung. Wer wissen über Physik oder Statik mitbringt wird die Theorie
-					leichter aufnehmen. Wer Erfahrung mit Kampfkunst hat wird Einiges  
-					bereits kennen, sich aber mit den Unterschieden schwerer tun.
-				</p>
-				
-				<p>
-					<h4>Was wird trainiert?</h4>
-					Trainingsformen dienen dazu die Muskeln mit den Bewegungsabläufen vertraut zu
-					machen. 
-					Die Theorie vermittelt die Ideen hinter den einzelnen Bewegungen und Techniken.
-					In den Partnerübungen (google: dan chi, poon sao/chi sao,...) werden Gefühl, Koordination und Reaktion trainiert.
-				
-					Der Fokus des Trainings für Einsteiger liegt auf Partnerübungen und der 1. Trainigsform, der Siu Nim Tao. 
-					Dabei ist wichtig daß alle Aktionen immer aus einem stabilen Stand erfolgen.
-					Wenn beide Füße am Boden sind, ist sichergestellt daß von der eingesetzten Kraft daß Maximum im Schlag landet.
-					Das "Laufen" lernen die Schüler in der Chum Kiu, der 2. Trainingsform.
-					Ganzt besonders für Menschen die beruflich vor allem Sitzen kann dies besonders schwierig sein.
+    <button id="theme-toggle" class="theme-toggle" aria-label="Farbschema umschalten">☀</button>
 
-					Ob man gleich alle Trainingsformen, eine nach der Anderen, nur einzelne Teile bzw. Sätze trainiert,
-					ist von Schule zu Schule unterschiedlich.
-				</p>
+    <main>
+        <article>
+            <h1>Fragen</h1>
 
-                        </div>
-                        <div id=footer>
-                                <p><a href=impressum.html>Impressum</a> <a href="./links.html">Linkliste</a> </p>
-                        </div>
-                </div>
+            <h2>Ving Tsun, was ist das?</h2>
+            <p>
+                Ving Tsun ist ein KungFu-Stil der auf einen Schüler Ip Man's, Wong Shun Leung zurück geht.
+                Die Idee von Ving Tsun, Wing Chun, und verwandten Stilen, ist es sich zu schützen und gleichzeitig anzugreifen.
+                Es ist eine kompakte und effiziente Technik die Geist und Körper gleichermaßen fordert.
+            </p>
 
+            <h2>Muss ich dafür besonders sportlich, gelenkig, kräftig usw. sein?</h2>
+            <p>
+                Allgemein sportlich zu sein hilft natürlich.
+                Trotzdem spielen Körperkraft und Gelenkigkeit eine nachrangige Rolle.
+                Es kommt darauf an die eigene Kraft so einzusetzen dass ein stärkerer und oder größerer Gegner dennoch keinen Vorteil hat.
+                Dafür werden bestimmte Bewegungen und vor allem deren Koordination geübt.
+            </p>
 
+            <h2>Ist Ving Tsun schwer zu lernen?</h2>
+            <p>
+                Nein. Die Prinzipien sind logisch nachvollziehbar und die Bewegungen sind einfach.
+                Schwierig ist gewöhnlich das theoretische Wissen umzusetzen.
+                Ich weiß zwar wie Fahrrad fahren funktioniert, aber üben muss ich es trotzdem.
+                Wer bereits eine Sportart betreibt hat es leichter bei der motorischen
+                Umsetzung. Wer Wissen über Physik oder Statik mitbringt wird die Theorie
+                leichter aufnehmen. Wer Erfahrung mit Kampfkunst hat wird Einiges
+                bereits kennen, sich aber mit den Unterschieden schwerer tun.
+            </p>
+
+            <h2>Was wird trainiert?</h2>
+            <p>
+                Trainingsformen dienen dazu die Muskeln mit den Bewegungsabläufen vertraut zu machen.
+                Die Theorie vermittelt die Ideen hinter den einzelnen Bewegungen und Techniken.
+                In den Partnerübungen (google: dan chi, poon sao/chi sao,...) werden Gefühl, Koordination und Reaktion trainiert.
+            </p>
+            <p>
+                Der Fokus des Trainings für Einsteiger liegt auf Partnerübungen und der 1. Trainingsform, der Siu Nim Tao.
+                Dabei ist wichtig daß alle Aktionen immer aus einem stabilen Stand erfolgen.
+                Wenn beide Füße am Boden sind, ist sichergestellt daß von der eingesetzten Kraft das Maximum im Schlag landet.
+                Das "Laufen" lernen die Schüler in der Chum Kiu, der 2. Trainingsform.
+                Ganz besonders für Menschen die beruflich vor allem sitzen kann dies schwierig sein.
+            </p>
+            <p>
+                Ob man gleich alle Trainingsformen, eine nach der anderen, nur einzelne Teile bzw. Sätze trainiert,
+                ist von Schule zu Schule unterschiedlich.
+            </p>
+        </article>
+    </main>
+
+    <a class="edge-back" href="index.html" aria-label="Zur Startseite">◀</a>
+    <a class="edge-impressum" href="impressum.html"
+            title="Impressum" aria-label="Impressum">§</a>
+
+    <script>
+        (function()
+        {
+            var tt = document.getElementById('theme-toggle');
+            function sync()
+            {
+                var t = document.documentElement.dataset.theme;
+                tt.textContent = (t === 'dark') ? '☾' : '☀';
+            }
+            sync();
+            tt.addEventListener('click', function()
+            {
+                var cur = document.documentElement.dataset.theme;
+                var nxt = (cur === 'dark') ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nxt;
+                localStorage.setItem('theme', nxt);
+                sync();
+            });
+        })();
+    </script>
 </body>
+</html>

@@ -1,46 +1,112 @@
 <!doctype html>
-<html lang=de>
-	<head>
-		<meta
-			charset=utf-8
-			http-equiv="content-type"
-			content="text/html; charset=utf-8">
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Wing Chun Prinzipien — Kraftsätze, Kampfprinzipien, Geisteshaltung. Chinesisch und Deutsch.">
 
-		<title>Wing Chun - Prinzipien</title>
-		<link
-			rel="stylesheet"
-			type="text/css"
-			href="site.css">
-	</head>
-	<body>
-                <div id=content>
-                        <div id=header>
-                                <article>
-					<h1>Prinzipien</h1>
-                                </article>
-                        </div>
-			<div id=main>
-				<h4>Kraftsätze</h4>
-				Mach dich frei von deiner eigenen Kraft.
-				<br>
-				Mach dich frei von der Kraft des Gegners.
-				<br>
-				Nutze die Kraft des Gegners.
-				<br>
-				Füge zu der Kraft des Gegners deine eigene Kraft hinzu.
-				
-				<h4>Kampfprinzipien</h4>
-				Ist der Weg frei, stoß vor.
-				<br>
-				Bekommst du Kontakt, bleib kleben.
-				<br>
-				Ist der Gegner zu stark, weiche aus.
-				<br>
-				Weicht der Gegner zurück, folge.
-			</div>
-			<div id=footer>
-				<p><a href=impressum.html>Impressum</a> <a href="./links.html">Linkliste</a> </p> 
-			</div>
-		</div>
-	</body>
+    <!--
+        TDM-Vorbehalt nach § 44b Abs. 3 UrhG.
+        Reservation against text and data mining under
+        Art. 4(3) Directive (EU) 2019/790. All rights reserved.
+    -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="/tdm-policy.json">
+
+    <title>Wing Chun — Prinzipien</title>
+    <link rel="stylesheet" href="site.css">
+
+    <script>
+        (function()
+        {
+            var t = localStorage.getItem('theme');
+            if (!t)
+            {
+                t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Farbschema umschalten">☀</button>
+
+    <main>
+        <article>
+            <h1>Prinzipien</h1>
+
+            <p lang="zh-Hant" class="zh maxim">來留去送，甩手直衝</p>
+            <p>Was kommt, halte; was geht, begleite; bricht der Kontakt, stoße gerade.</p>
+
+            <h2 lang="zh-Hant" class="zh">力法</h2>
+            <h2>Kraftsätze</h2>
+
+            <p lang="zh-Hant" class="zh">捨己之力</p>
+            <p>Mach dich frei von deiner eigenen Kraft.</p>
+
+            <p lang="zh-Hant" class="zh">卸去來力</p>
+            <p>Mach dich frei von der Kraft des Gegners.</p>
+
+            <p lang="zh-Hant" class="zh">借敵之力</p>
+            <p>Nutze die Kraft des Gegners.</p>
+
+            <p lang="zh-Hant" class="zh">借力加力</p>
+            <p>Füge zu der Kraft des Gegners deine eigene Kraft hinzu.</p>
+
+            <h2 lang="zh-Hant" class="zh">戰術</h2>
+            <h2>Kampfprinzipien</h2>
+
+            <p lang="zh-Hant" class="zh">路通則進</p>
+            <p>Ist der Weg frei, stoß vor.</p>
+
+            <p lang="zh-Hant" class="zh">接手則黐</p>
+            <p>Bekommst du Kontakt, bleib kleben.</p>
+
+            <p lang="zh-Hant" class="zh">敵強則化</p>
+            <p>Ist der Gegner zu stark, weiche aus.</p>
+
+            <p lang="zh-Hant" class="zh">敵退則追</p>
+            <p>Weicht der Gegner zurück, folge.</p>
+
+            <h2 lang="zh-Hant" class="zh">心法</h2>
+            <h2>Geisteshaltung</h2>
+
+            <p lang="zh-Hant" class="zh">不貪打，不怕打</p>
+            <p>Kein Verlangen nach Kampf, keine Furcht vor Kampf.</p>
+
+            <p lang="zh-Hant" class="zh">留情不出手，出手不留情</p>
+            <p>Wer schont, schlägt nicht; wer schlägt, schont nicht.</p>
+
+            <p lang="zh-Hant" class="zh">消打同時</p>
+            <p>Abwehr und Schlag zugleich.</p>
+        </article>
+    </main>
+
+    <a class="edge-back" href="index.html" aria-label="Zur Startseite">◀</a>
+    <a class="edge-impressum" href="impressum.html"
+            title="Impressum" aria-label="Impressum">§</a>
+
+    <script>
+        (function()
+        {
+            var tt = document.getElementById('theme-toggle');
+            function sync()
+            {
+                var t = document.documentElement.dataset.theme;
+                tt.textContent = (t === 'dark') ? '☾' : '☀';
+            }
+            sync();
+            tt.addEventListener('click', function()
+            {
+                var cur = document.documentElement.dataset.theme;
+                var nxt = (cur === 'dark') ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nxt;
+                localStorage.setItem('theme', nxt);
+                sync();
+            });
+        })();
+    </script>
+</body>
 </html>

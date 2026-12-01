@@ -1,51 +1,99 @@
 <!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Persönliche Website: Notizen, kleine Werkzeuge, Wing Chun.">
 
-<html lang=de>
-	<head>
-		<meta charset=utf-8>
+    <!--
+        TDM-Vorbehalt nach § 44b Abs. 3 UrhG.
+        Reservation against text and data mining under
+        Art. 4(3) Directive (EU) 2019/790. All rights reserved.
+        The operator of this site objects to any use of the
+        content for training of AI models or any other form
+        of automated data mining or extraction.
+    -->
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="/tdm-policy.json">
 
-		<title>Glenn Keßler</title>
-		<link
-		rel="stylesheet"
-		type="text/css"
-		href="site.css">
-	</head>
+    <title>Glenn Keßler</title>
+    <link rel="stylesheet" href="site.css">
 
-	<body>
-		<div id=content>
-			<div id=header>
-				<article>
-					<H1>Hallo Reisender</H1>
-					<p>
-						Das ist meine persöliche Website.
-						<br>
-						Dinge die mich interessieren halte ich hier entweder in einem eigenen Artikel fest,
-						oder setze einen Link dazu auf meine Linkliste.
-						<br>
-						<br>
-						
-					</p>	
-				</article>
-			</div>
-			<div id=main>
-				<p><a href="links.html">Linkliste</a> verschiedene Links die einmal nuetzlich waren und es wieder sein koennen.</p> 
-				<p><a href="win10-bt-mac-paired.html">bluetooth</a> MAC eines gepaarten Bluetooth-Geraetes unter Windows10 feststellen.</p> 
-				<p><a href="get-ip.html">IP ermitteln</a>, ein pragmatischer Ansatz für kleine Netze.</p>
-				<p><a href="videos.html">Wing Chun Videos</a> der Linie Wong Shun Leung.</p>
-				<p><a href="fragen.html">Wing Chun Einsteigerfragen</a> oder das was ich vor vier Jahren dafür gehalten habe.</p>
-				<p><a href="prinzipien.html">Wing Chun Prinzipien</a> sind Leitsätze, die man sich immer vor Augen halten sollte.</p>
-				<p><a href="prinzipien-cn.html">Wing Chun Prinzipien</a> in chinesischer Sprache.</p>
-				<p><a href="snippets.html">Code-Schnipsel</a> hier landen Kommandos für die Shell die nützlich finde.</p>
-				<p><a href="tticker/tticker.html">tticker</a> Eine interaktive Strichliste</p>
-				<p><a href="whishlist.html">Wunschliste</a> Dinge ueber die ich mich freuen wuerde.</p> 
-				<p><a href=""></a> </p> 
-				<p><a href=""></a> </p> 
-				<p><a href=""></a> </p> 
-				<p><a href=""></a> </p> 
-			</div>
-			<div id=footer>
-				<p><a href=impressum.html>Impressum</a> </p> 
-			</div>
-		</div>
-	</body>
+    <script>
+        (function()
+        {
+            var t = localStorage.getItem('theme');
+            if (!t)
+            {
+                t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+</head>
+
+<body>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Farbschema umschalten">☀</button>
+
+    <main>
+        <article>
+            <h1>Glenn Keßler</h1>
+            <p>Persönliche Website. Notizen, kleine Werkzeuge, Wing Chun.</p>
+
+            <details open>
+                <summary>Notizen</summary>
+                <div class="items">
+                    <a href="learningC.html">Learning C</a>
+                    <a href="get-ip.html">IP ermitteln</a>
+                    <a href="tagcloud.html">Werkzeuge und Skills</a>
+                </div>
+            </details>
+
+            <details open>
+                <summary>Wing Chun</summary>
+                <div class="items">
+                    <a href="prinzipien.html">Prinzipien</a>
+                    <a href="fragen.html">Einsteigerfragen</a>
+                    <a href="videos.html">Videos (Wong Shun Leung)</a>
+                </div>
+            </details>
+
+            <details>
+                <summary>Werkzeuge</summary>
+                <div class="items">
+                    <a href="tticker/tticker.html">tticker — interaktive Strichliste</a>
+                    Entstanden in einem Semester mit viel zu vielen Kursen:
+                    Um zu sehen, welcher Kurs zu viel oder zu wenig Zeit bekommt,
+                    führte ich eine Strichliste - ein Strich = 15 min.
+                    Zeitmanagement ist dabei nur eine von vielen möglichen Anwendungen.
+                </div>
+            </details>
+        </article>
+    </main>
+
+    <a class="edge-impressum" href="impressum.html"
+            title="Impressum" aria-label="Impressum">§</a>
+
+    <script>
+        (function()
+        {
+            var tt = document.getElementById('theme-toggle');
+            function sync()
+            {
+                var t = document.documentElement.dataset.theme;
+                tt.textContent = (t === 'dark') ? '☾' : '☀';
+            }
+            sync();
+            tt.addEventListener('click', function()
+            {
+                var cur = document.documentElement.dataset.theme;
+                var nxt = (cur === 'dark') ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nxt;
+                localStorage.setItem('theme', nxt);
+                sync();
+            });
+        })();
+    </script>
+</body>
 </html>
